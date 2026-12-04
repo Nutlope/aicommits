@@ -356,6 +356,17 @@ Your OpenAI API key or custom provider API Key
 
 Custom OpenAI-compatible API endpoint URL.
 
+For example, to point aicommits at a local [AtomCode](https://github.com/atomgit-artifacts/atomcode) daemon serving Chat Completions on `127.0.0.1:8080`:
+
+```bash
+aicommits config set provider=custom
+aicommits config set OPENAI_BASE_URL="http://127.0.0.1:8080/v1"
+aicommits config set OPENAI_MODEL="smart-speed"
+aicommits config set OPENAI_API_KEY="unused"
+```
+
+The API key can be any placeholder when the endpoint does not validate it — the field is required, not the value.
+
 #### OPENAI_MODEL
 
 Model to use for OpenAI-compatible providers.
