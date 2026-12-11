@@ -51,7 +51,6 @@ export const TogetherProvider: ProviderDef = {
 	defaultModels: [
 		'deepseek-ai/DeepSeek-V4.1-Flash-1017',
 		'zai-org/GLM-5.3',
-		'reflection/Beam-1.0-501B-A23B',
 	],
 	fallbackModel: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
 	defaultTimeout: 60_000,
