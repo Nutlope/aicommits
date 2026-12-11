@@ -14,7 +14,7 @@
 - **Safe by design.** aicommits never reads or copies your Claude or Codex credentials. Subscription runs have no tools, no shell access and no saved sessions.
 - **Works everywhere aicommits does.** The Git hook, headless mode, the VS Code extension and `aicommits pr` all work with every provider.
 - **More providers.** OpenCode Go and Anthropic join Together AI, OpenAI, Groq, xAI, OpenRouter, Ollama, LM Studio and any OpenAI-compatible endpoint.
-- **Fresh defaults.** Together AI stays the recommended API provider, now on DeepSeek V4.1 Flash 1017, with GLM-5.3 and Beam as highlights.
+- **Fresh defaults.** Together AI stays the recommended API provider, now on DeepSeek V4.1 Flash 1017, with GLM-5.3 also highlighted.
 
 ## Setup
 
@@ -277,6 +277,8 @@ aicommits config
 This will display only non-default configuration values with API keys masked for security. If no custom configuration is set, it will show "(using all default values)".
 
 ### Changing your model
+
+If your Together AI configuration uses `reflection/Beam-1.0-501B-A23B`, select an available model before [its December 18, 2026 serverless retirement](https://docs.together.ai/docs/deprecations). DeepSeek V4.1 Flash 1017 and GLM-5.3 remain highlighted.
 
 To interactively select or change your AI model, run:
 
