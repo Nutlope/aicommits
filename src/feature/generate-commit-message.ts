@@ -687,6 +687,8 @@ export const generateCommitMessage = async ({
 					continue;
 				}
 			}
+			const maxOutputTokens =
+				callOptions?.maxOutputTokens ?? MAX_COMMIT_MESSAGE_OUTPUT_TOKENS;
 			let result;
 			try {
 				result = await generateText({
@@ -705,9 +707,9 @@ export const generateCommitMessage = async ({
 						]
 					),
 					prompt,
-					maxOutputTokens: MAX_COMMIT_MESSAGE_OUTPUT_TOKENS,
 					timeout: budget.nextModelTimeout(),
 					...callOptions,
+					maxOutputTokens,
 				});
 			} catch (error) {
 				if (
@@ -718,6 +720,11 @@ export const generateCommitMessage = async ({
 					continue;
 				}
 				throw error;
+			}
+			if (result.finishReason === 'length') {
+				throw new KnownError(
+					`The commit message exceeded the output token limit (${maxOutputTokens}). Increase it with aicommits config set max-output-tokens=<tokens>.`
+				);
 			}
 			results.push(result);
 			try {

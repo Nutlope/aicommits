@@ -942,6 +942,47 @@ export default testSuite(({ describe }) => {
 			await fixture.rm();
 		});
 
+		for (const [name, text, includeBody, maxOutputTokens, expectedLimit] of [
+			['empty', '', false, undefined, 2048],
+			['partial', 'fix: update fixture\n\nThe body stops mid', true, 3072, 3072],
+		] as const) {
+			test(`rejects a one-shot response with ${name} text cut off by the output limit without retrying`, async () => {
+				const { fixture } = await createFixture({ 'file.txt': 'after\n' });
+				try {
+					const git = await createGit(fixture.path);
+					await git('add', ['file.txt']);
+					const model = new MockLanguageModelV4({
+						provider: 'togetherai.chat',
+						modelId: 'Qwen/Qwen2.5-7B-Instruct-Turbo',
+						doGenerate: async () => ({
+							...textGeneration(text),
+							finishReason: { unified: 'length', raw: 'length' },
+						}),
+					});
+
+					await expect(
+						generateCommitMessage({
+							model: {
+								...asGenerationModel(model),
+								callOptions: maxOutputTokens ? { maxOutputTokens } : {},
+							},
+							cwd: fixture.path,
+							files: ['file.txt'],
+							type: 'conventional',
+							locale: 'en',
+							maxLength: 72,
+							includeBody,
+							timeout: 5000,
+						})
+					).rejects.toThrow(`output token limit (${expectedLimit})`);
+					expect(model.doGenerateCalls.length).toBe(1);
+					expect(model.doGenerateCalls[0].maxOutputTokens).toBe(expectedLimit);
+				} finally {
+					await fixture.rm();
+				}
+			});
+		}
+
 		test('retries an ellipsized one-shot subject', async () => {
 			const { fixture } = await createFixture({ 'file.txt': 'before\n' });
 			const git = await createGit(fixture.path);
